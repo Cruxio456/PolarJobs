@@ -123,8 +123,8 @@ async function generate(request: Request, system: string, user: string) {
 
   return {
     text,
-    inputTokens: usage.promptTokens ?? 0,
-    outputTokens: usage.completionTokens ?? 0,
+    inputTokens: usage.inputTokens ?? 0,
+    outputTokens: usage.outputTokens ?? 0,
   };
 }
 
@@ -203,13 +203,13 @@ const interviewFn = createServerFn({ method: "POST" })
     );
     await recordTokenUsage(context.userId, "interview_review", response.inputTokens, response.outputTokens);
     try {
-      const parsed = JSON.parse(response) as { score?: unknown; feedback?: unknown };
+      const parsed = JSON.parse(response.text) as { score?: unknown; feedback?: unknown };
       return {
         score: typeof parsed.score === "number" ? Math.min(100, Math.max(1, Math.round(parsed.score))) : 70,
-        feedback: typeof parsed.feedback === "string" ? parsed.feedback.slice(0, 3000) : response.slice(0, 3000),
+        feedback: typeof parsed.feedback === "string" ? parsed.feedback.slice(0, 3000) : response.text.slice(0, 3000),
       };
     } catch {
-      return { score: 70, feedback: response.slice(0, 3000) };
+      return { score: 70, feedback: response.text.slice(0, 3000) };
     }
   });
 
@@ -232,7 +232,7 @@ const interviewQuestionFn = createServerFn({ method: "POST" })
     );
     await recordTokenUsage(context.userId, "interview_question", response.inputTokens, response.outputTokens);
     let parsed: unknown;
-    try { parsed = JSON.parse(response); } catch { parsed = null; }
+    try { parsed = JSON.parse(response.text); } catch { parsed = null; }
     const value = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : null;
     const question = value && typeof value["question"] === "string" ? value["question"].trim().slice(0, 800) : "";
     if (!question) throw new Error("A fresh question couldn’t be generated. Please try again.");
@@ -265,7 +265,7 @@ const jobDescriptionMatchFn = createServerFn({ method: "POST" })
     );
     await recordTokenUsage(context.userId, "job_match", response.inputTokens, response.outputTokens);
     let parsed: unknown;
-    try { parsed = JSON.parse(response); } catch { throw new Error("The match report could not be formatted. Please scan again."); }
+    try { parsed = JSON.parse(response.text); } catch { throw new Error("The match report could not be formatted. Please scan again."); }
     return normalizeJobMatchResult(parsed);
   });
 
