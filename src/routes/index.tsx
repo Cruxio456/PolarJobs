@@ -183,13 +183,13 @@ function PolarJobs() {
   });
   const tokens = tokenQuery.data ?? { used: 0, limit: 5000, remaining: 5000 };
   
-  const checkTokenError = (error: unknown) => {
+  const handleAiError = (error: unknown, fallbackMessage: string) => {
     const msg = error instanceof Error ? error.message : String(error);
     if (msg.includes("TOKEN_LIMIT_REACHED") || tokens.remaining <= 0) {
       setTokenAlertOpen(true);
-      return true;
+    } else {
+      toast.error(msg || fallbackMessage);
     }
-    return false;
   };
   const currentQuestion = activeQuestion ?? buildQuestion(profile?.target_role || "your next role", questionCategory);
   const generateRoadmap = useServerFn(generateCareerRoadmap);
@@ -549,8 +549,8 @@ return (
               </div>
             </>
           )}
+          </div>
         </div>
-
       </div>
 
       {/* Mobile-only Navigation Scroll Bar (visible on small screens) */}
