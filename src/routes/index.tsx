@@ -55,23 +55,23 @@ export const Route = createFileRoute("/")({
   component: PolarJobs,
 });
 
-function PolarBrandLogo() {
+function PolarBrandLogo({ isDarkBg = false }: { isDarkBg?: boolean }) {
   return (
     <div className="flex items-center gap-2 select-none">
       <img
         src="/Polar.svg"
         alt="Polar bear logo"
-        className="h-7 w-auto object-contain"
+        className="h-8 w-auto object-contain"
       />
       <div className="flex items-baseline leading-none">
         <span
-          className="text-2xl font-semibold tracking-tight text-foreground text-white"
+          className={`text-2xl font-semibold tracking-tight ${isDarkBg ? "text-white" : "text-[#8c76c6]"}`}
           style={{ fontFamily: "'Edu VIC WA NT Beginner', cursive" }}
         >
           Polar
         </span>
         <span
-          className="ml-0.5 text-base font-medium tracking-normal text-foreground/80 text-white"
+          className={`ml-0.5 text-base font-semibold tracking-normal ${isDarkBg ? "text-white" : "text-foreground"}`}
           style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
         >
           Jobs
@@ -80,6 +80,7 @@ function PolarBrandLogo() {
     </div>
   );
 }
+
 
 function PolarJobs() {
   const queryClient = useQueryClient();
@@ -423,7 +424,7 @@ return (
         
         {/* Left: Polar Bear Logo + Brand Title */}
         <div className="flex items-center shrink-0">
-          <PolarBrandLogo />
+          <PolarBrandLogo isDarkBg />
         </div>
 
         {/* Center: Navigation Pill Box (matches your mockup) */}
@@ -688,12 +689,17 @@ function AuthScreen(props: {
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-12 sm:px-6">
       <div className="w-full max-w-[420px]">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        {/* Polar Jobs Logo at top */}
+        <div className="mb-6 flex justify-start">
+          <PolarBrandLogo />
+        </div>
+
+        {/* Compact Header */}
+        <div className="mb-6">
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {signup ? "Create your account" : "Sign in to your account"}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             {signup
               ? "Your goals and progress stay private to you."
               : "Your career plan is right where you left it."}
@@ -711,7 +717,7 @@ function AuthScreen(props: {
                 onChange={(e) => props.setName(e.target.value)}
                 placeholder="How should we call you?"
                 required={signup}
-                className="h-12 rounded-2xl border-border px-4 text-sm placeholder:text-muted-foreground/60"
+                className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
               />
             </label>
           )}
@@ -725,7 +731,7 @@ function AuthScreen(props: {
               onChange={(e) => props.setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-              className="h-12 rounded-2xl border-border px-4 text-sm placeholder:text-muted-foreground/60"
+              className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
             />
           </label>
 
@@ -739,14 +745,14 @@ function AuthScreen(props: {
               onChange={(e) => props.setPassword(e.target.value)}
               placeholder="At least 6 characters"
               required
-              className="h-12 rounded-2xl border-border px-4 text-sm placeholder:text-muted-foreground/60"
+              className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
             />
           </label>
 
           {props.message && (
             <p
               role="status"
-              className="rounded-xl border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-center text-xs font-medium text-destructive"
+              className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-center text-xs font-medium text-destructive"
             >
               {props.message}
             </p>
@@ -756,7 +762,7 @@ function AuthScreen(props: {
           <Button
             type="submit"
             disabled={props.busy}
-            className="mt-2 h-12 w-full rounded-2xl bg-[#8c76c6] text-base font-medium text-white shadow-xs transition hover:bg-[#7e67b9] disabled:opacity-50"
+            className="mt-2 h-12 w-full rounded-lg bg-[#8c76c6] text-sm font-medium text-white shadow-xs transition hover:bg-[#7e67b9] disabled:opacity-50"
           >
             {props.busy ? "Please wait..." : signup ? "Create account" : "Sign in"}
             <ArrowRight className="ml-1.5 size-4" />
@@ -775,7 +781,7 @@ function AuthScreen(props: {
           type="button"
           onClick={props.onGoogle}
           disabled={props.busy}
-          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-border bg-background text-sm font-medium text-foreground shadow-xs transition hover:bg-muted/50 disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-border bg-background text-sm font-medium text-foreground shadow-xs transition hover:bg-muted/50 disabled:opacity-50"
         >
           <GoogleMark />
           <span>Continue with Google</span>
