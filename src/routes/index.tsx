@@ -670,36 +670,144 @@ return (
 );
 }
 
-function AuthScreen(props: { mode: "signin" | "signup"; setMode: (mode: "signin" | "signup") => void; name: string; setName: (value: string) => void; email: string; setEmail: (value: string) => void; password: string; setPassword: (value: string) => void; busy: boolean; message: string; onSubmit: (event: React.FormEvent<HTMLFormElement>) => void; onGoogle: () => void }) {
+function AuthScreen(props: {
+  mode: "signin" | "signup";
+  setMode: (mode: "signin" | "signup") => void;
+  name: string;
+  setName: (value: string) => void;
+  email: string;
+  setEmail: (value: string) => void;
+  password: string;
+  setPassword: (value: string) => void;
+  busy: boolean;
+  message: string;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  onGoogle: () => void;
+}) {
   const signup = props.mode === "signup";
-  return <main className="mx-auto flex min-h-screen max-w-7xl items-center px-5 py-8 lg:px-10"><div className="grid w-full items-stretch gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16">
-    <div className="flex flex-col justify-center py-4 lg:py-8">
-      <div className="mb-10">
-        <PolarBrandLogo />
+
+  return (
+    <main 
+      className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-6"
+      style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+    >
+      {/* Lavender Card */}
+      <div className="w-full max-w-[420px] rounded-[32px] bg-[#765fb3] px-8 py-10 shadow-2xl flex flex-col items-center">
+        
+        {/* Brand Header */}
+        <div className="flex flex-col items-center select-none mb-8">
+          <img
+            src="/Polar.svg"
+            alt="Polar bear logo"
+            className="h-16 w-auto object-contain"
+          />
+          <div className="mt-2 flex items-baseline leading-none">
+            <span
+              className="text-3xl font-semibold tracking-tight text-white"
+              style={{ fontFamily: "'Edu VIC WA NT Beginner', cursive" }}
+            >
+              Polar
+            </span>
+            <span
+              className="text-2xl font-bold tracking-tight text-black"
+              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+            >
+              Jobs
+            </span>
+          </div>
+        </div>
+
+        {/* Input Fields */}
+        <form className="w-full space-y-4" onSubmit={props.onSubmit}>
+          <input
+            type="email"
+            autoComplete="email"
+            value={props.email}
+            onChange={(e) => props.setEmail(e.target.value)}
+            placeholder="Email"
+            required
+            className="h-12 w-full rounded-2xl bg-white px-4 text-sm text-[#3b2d63] placeholder:text-[#8c76c6] font-medium outline-none shadow-xs focus:ring-2 focus:ring-white/80 transition"
+          />
+
+          {signup && (
+            <input
+              type="text"
+              autoComplete="name"
+              value={props.name}
+              onChange={(e) => props.setName(e.target.value)}
+              placeholder="Name"
+              required={signup}
+              className="h-12 w-full rounded-2xl bg-white px-4 text-sm text-[#3b2d63] placeholder:text-[#8c76c6] font-medium outline-none shadow-xs focus:ring-2 focus:ring-white/80 transition"
+            />
+          )}
+
+          <input
+            type="password"
+            autoComplete={signup ? "new-password" : "current-password"}
+            value={props.password}
+            onChange={(e) => props.setPassword(e.target.value)}
+            placeholder="Password"
+            minLength={6}
+            required
+            className="h-12 w-full rounded-2xl bg-white px-4 text-sm text-[#3b2d63] placeholder:text-[#8c76c6] font-medium outline-none shadow-xs focus:ring-2 focus:ring-white/80 transition"
+          />
+
+          {props.message && (
+            <p className="rounded-xl bg-white/20 px-3 py-2 text-center text-xs font-medium text-white">
+              {props.message}
+            </p>
+          )}
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={props.busy}
+            className="h-11 w-full rounded-2xl bg-black/85 text-white font-medium text-sm hover:bg-black transition-colors disabled:opacity-50"
+          >
+            {props.busy ? "Please wait..." : signup ? "Sign Up" : "Sign In"}
+          </button>
+        </form>
+
+        {/* Google Sign-in Circle Button */}
+        <div className="mt-6 flex flex-col items-center">
+          <button
+            type="button"
+            onClick={props.onGoogle}
+            disabled={props.busy}
+            aria-label="Continue with Google"
+            className="flex size-12 items-center justify-center rounded-full bg-white shadow-md hover:scale-105 active:scale-95 transition-transform"
+          >
+            <GoogleMark />
+          </button>
+        </div>
+
+        {/* Mode Toggle (Sign In / Sign Up) */}
+        <button
+          type="button"
+          onClick={() => props.setMode(signup ? "signin" : "signup")}
+          className="mt-6 text-xs text-white/80 hover:text-white hover:underline transition"
+        >
+          {signup ? "Already have an account? Sign in" : "New to Polar Jobs? Create account"}
+        </button>
       </div>
-      <p className="eyebrow">A clearer path forward</p><h1 className="display-heading mt-4 max-w-xl text-4xl leading-[1.12] sm:text-5xl">Your next move deserves a <span className="text-primary">plan.</span></h1>
-      <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">A personal career workspace for the big move, the next interview, and everything in between.</p>
-      <div className="mt-8 grid max-w-lg gap-3 sm:grid-cols-3">{[{ Icon: Target, title: "Your roadmap", color: "text-ice" }, { Icon: FileText, title: "Resume coaching", color: "text-coral" }, { Icon: MessageSquareText, title: "Interview reps", color: "text-lime" }].map(({ Icon, title, color }) => <div key={title} className="surface-soft flex items-center gap-2.5 p-3"><Icon className={`size-4 ${color}`} /><span className="text-xs font-medium">{title}</span></div>)}</div>
-      <div className="auth-art mt-8 hidden lg:block"><img className="auth-image" src={careerFocus} alt="Professional preparing notes for their next career move" width={1152} height={768} /><div className="auth-art-copy"><p className="text-sm font-medium">Make progress that feels like yours.</p><p className="mt-1 text-xs text-foreground/75">Personalized guidance, built around where you want to go.</p></div></div>
-    </div>
-    <div className="flex items-center justify-center"><div className="w-full max-w-[440px] py-6">
-      <div className="mb-8"><p className="eyebrow">{signup ? "Start with a clear direction" : "Welcome back"}</p><h2 className="display-heading mt-2 text-3xl">{signup ? "Create your account" : "Pick up where you left off"}</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">{signup ? "Your goals and progress stay private to you." : "Your career plan is right where you left it."}</p></div>
-      <form className="space-y-4" onSubmit={props.onSubmit}>
-        {signup && <label className="block space-y-2"><span className="text-xs text-muted-foreground">Your name</span><Input autoComplete="name" value={props.name} onChange={(e) => props.setName(e.target.value)} placeholder="How should we call you?" required /></label>}
-        <label className="block space-y-2"><span className="text-xs text-muted-foreground">Email</span><Input type="email" autoComplete="email" value={props.email} onChange={(e) => props.setEmail(e.target.value)} placeholder="you@example.com" required /></label>
-        <label className="block space-y-2"><span className="text-xs text-muted-foreground">Password</span><Input type="password" autoComplete={signup ? "new-password" : "current-password"} minLength={6} value={props.password} onChange={(e) => props.setPassword(e.target.value)} placeholder="At least 6 characters" required /></label>
-        {props.message && <p role="status" className="rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm text-foreground">{props.message}</p>}
-        <Button className="h-11 w-full" type="submit" disabled={props.busy}>{props.busy ? "One moment…" : signup ? "Create account" : "Sign in"}<ArrowRight className="size-4" /></Button>
-      </form>
-      <div className="my-5 flex items-center gap-3"><span className="h-px flex-1 bg-border" /><span className="text-xs text-muted-foreground">or</span><span className="h-px flex-1 bg-border" /></div>
-      <Button variant="outline" className="h-11 w-full" onClick={props.onGoogle} disabled={props.busy}><GoogleMark /> Continue with Google</Button>
-      <p className="mt-7 text-center text-sm text-muted-foreground">{signup ? "Already have a workspace?" : "New to Polar Jobs?"} <button type="button" className="font-medium text-primary hover:underline" onClick={() => props.setMode(signup ? "signin" : "signup")}>{signup ? "Sign in" : "Create an account"}</button></p>
-      <p className="mt-6 text-center text-[11px] leading-5 text-muted-foreground">Your career details are private to your account. Resume text is only used to prepare your feedback.</p>
-    </div></div>
-  </div></main>;
+    </main>
+  );
 }
 
-function GoogleMark() { return <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4"><path fill="currentColor" d="M21.35 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.23a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.7 2.92-4.2 2.92-7.25Z" /><path fill="currentColor" d="M12 21.75c2.65 0 4.88-.88 6.5-2.38l-3.14-2.45c-.87.58-1.99.92-3.36.92-2.58 0-4.78-1.74-5.57-4.08H3.19v2.53A9.75 9.75 0 0 0 12 21.75Z" /><path fill="currentColor" d="M6.43 13.76a5.86 5.86 0 0 1 0-3.52V7.71H3.19a9.76 9.76 0 0 0 0 8.58l3.24-2.53Z" /><path fill="currentColor" d="M12 6.16c1.44 0 2.73.5 3.75 1.49l2.81-2.81C16.87 3.27 14.65 2.25 12 2.25a9.75 9.75 0 0 0-8.81 5.46l3.24 2.53C7.22 7.9 9.42 6.16 12 6.16Z" /></svg>; }
+function GoogleMark() {
+  return (
+    <svg 
+      viewBox="0 0 640 640" 
+      aria-hidden="true" 
+      className="size-7"
+    >
+      <path 
+        fill="#765fb3" 
+        d="M564 325.8C564 467.3 467.1 568 324 568C186.8 568 76 457.2 76 320C76 182.8 186.8 72 324 72C390.8 72 447 96.5 490.3 136.9L422.8 201.8C334.5 116.6 170.3 180.6 170.3 320C170.3 406.5 239.4 476.6 324 476.6C422.2 476.6 459 406.2 464.8 369.7L324 369.7L324 284.4L560.1 284.4C562.4 297.1 564 309.3 564 325.8z" 
+      />
+    </svg>
+  );
+}
 
 function PageTitle({ kicker, title, description, action }: { kicker: string; title: string; description: string; action?: React.ReactNode }) {
   return <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">{kicker}</p><h1 className="display-heading mt-2 text-3xl">{title}</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>{action}</div>;
