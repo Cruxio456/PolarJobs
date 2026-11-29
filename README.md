@@ -1,4 +1,4 @@
-# Career Compass AI
+# PolarJobs
 
 polar jobs - end to end career preparation platform: create personalised roadmaps,optimize resume,practice interviews and track progress- all powerd by ai
 
