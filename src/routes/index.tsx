@@ -688,7 +688,9 @@ function AuthScreen(props: {
 
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-12 sm:px-6">
-      <div className="w-full max-w-[420px]">
+      {/* Background card div with #E0D7FF */}
+      <div className="w-full max-w-[440px] rounded-2xl border border-[#d2c5fc] bg-[#E0D7FF] p-8 shadow-sm sm:p-10">
+        
         {/* Polar Jobs Logo at top */}
         <div className="mb-6 flex justify-start">
           <PolarBrandLogo />
@@ -696,10 +698,10 @@ function AuthScreen(props: {
 
         {/* Compact Header */}
         <div className="mb-6">
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#2b2144] sm:text-2xl">
             {signup ? "Create your account" : "Sign in to your account"}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-[#5d4f7a]">
             {signup
               ? "Your goals and progress stay private to you."
               : "Your career plan is right where you left it."}
@@ -710,20 +712,20 @@ function AuthScreen(props: {
         <form className="space-y-4" onSubmit={props.onSubmit}>
           {signup && (
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-foreground/80">Your name</span>
+              <span className="text-sm font-medium text-[#3a2c59]">Your name</span>
               <Input
                 autoComplete="name"
                 value={props.name}
                 onChange={(e) => props.setName(e.target.value)}
                 placeholder="How should we call you?"
                 required={signup}
-                className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
+                className="h-12 rounded-lg border-white/60 bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-[#8c76c6]"
               />
             </label>
           )}
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-foreground/80">Email</span>
+            <span className="text-sm font-medium text-[#3a2c59]">Email</span>
             <Input
               type="email"
               autoComplete="email"
@@ -731,12 +733,12 @@ function AuthScreen(props: {
               onChange={(e) => props.setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-              className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
+              className="h-12 rounded-lg border-white/60 bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-[#8c76c6]"
             />
           </label>
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-foreground/80">Password</span>
+            <span className="text-sm font-medium text-[#3a2c59]">Password</span>
             <Input
               type="password"
               autoComplete={signup ? "new-password" : "current-password"}
@@ -745,7 +747,7 @@ function AuthScreen(props: {
               onChange={(e) => props.setPassword(e.target.value)}
               placeholder="At least 6 characters"
               required
-              className="h-12 rounded-lg border-border px-4 text-sm placeholder:text-muted-foreground/60"
+              className="h-12 rounded-lg border-white/60 bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-[#8c76c6]"
             />
           </label>
 
@@ -771,9 +773,9 @@ function AuthScreen(props: {
 
         {/* Divider */}
         <div className="my-6 flex items-center gap-3">
-          <span className="h-px flex-1 bg-border" />
-          <span className="text-xs text-muted-foreground">or</span>
-          <span className="h-px flex-1 bg-border" />
+          <span className="h-px flex-1 bg-[#c9bbf5]" />
+          <span className="text-xs font-medium text-[#6c5c8e]">or</span>
+          <span className="h-px flex-1 bg-[#c9bbf5]" />
         </div>
 
         {/* Continue with Google */}
@@ -781,19 +783,19 @@ function AuthScreen(props: {
           type="button"
           onClick={props.onGoogle}
           disabled={props.busy}
-          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-border bg-background text-sm font-medium text-foreground shadow-xs transition hover:bg-muted/50 disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-white/80 bg-white text-sm font-medium text-[#2b2144] shadow-xs transition hover:bg-white/90 disabled:opacity-50"
         >
           <GoogleMark />
           <span>Continue with Google</span>
         </button>
 
         {/* Mode Switcher */}
-        <p className="mt-8 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-sm text-[#5d4f7a]">
           {signup ? "Already have a workspace?" : "Don't have a workspace?"}{" "}
           <button
             type="button"
             onClick={() => props.setMode(signup ? "signin" : "signup")}
-            className="font-medium text-[#8c76c6] hover:underline"
+            className="font-semibold text-[#8c76c6] hover:underline"
           >
             {signup ? "Sign in" : "Create account"}
           </button>
@@ -802,6 +804,7 @@ function AuthScreen(props: {
     </main>
   );
 }
+
 
 function GoogleMark() {
   return (
