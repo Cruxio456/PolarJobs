@@ -688,8 +688,8 @@ function AuthScreen(props: {
 
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-8 sm:px-6">
-      {/* Compact Squary Card */}
-      <div className="w-full max-w-[420px] rounded-lg bg-[#8c76c6] p-7 shadow-xs sm:p-8">
+      {/* Width increased from 420px to 520px (+100px) */}
+      <div className="w-full max-w-[520px] rounded-lg bg-[#8c76c6] p-7 shadow-xs sm:p-9">
         
         {/* Prominent Large PolarJobs Logo & Text (Centered) */}
         <div className="mb-6 flex items-center justify-center gap-3 select-none">
@@ -714,7 +714,7 @@ function AuthScreen(props: {
           </div>
         </div>
 
-        {/* Auth Form (compact spacing) */}
+        {/* Auth Form */}
         <form className="space-y-3.5" onSubmit={props.onSubmit}>
           {signup && (
             <label className="block space-y-1">
