@@ -688,10 +688,10 @@ function AuthScreen(props: {
 
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-12 sm:px-6">
-      {/* Lavender Card with #8C76C6 */}
-      <div className="w-full max-w-[420px] rounded-2xl bg-[#8c76c6] p-8 shadow-xl sm:p-10">
+      {/* Squary Card (rounded-md) with minimal shadow (shadow-xs) */}
+      <div className="w-full max-w-[420px] rounded-md bg-[#8c76c6] p-8 shadow-xs sm:p-10">
         
-        {/* Polar Jobs Logo at top (White text for purple background) */}
+        {/* Polar Jobs Logo at top */}
         <div className="mb-6 flex justify-start">
           <PolarBrandLogo isDarkBg />
         </div>
@@ -719,7 +719,7 @@ function AuthScreen(props: {
                 onChange={(e) => props.setName(e.target.value)}
                 placeholder="How should we call you?"
                 required={signup}
-                className="h-12 rounded-lg border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
+                className="h-12 rounded-md border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
               />
             </label>
           )}
@@ -733,7 +733,7 @@ function AuthScreen(props: {
               onChange={(e) => props.setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-              className="h-12 rounded-lg border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
+              className="h-12 rounded-md border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
             />
           </label>
 
@@ -747,24 +747,24 @@ function AuthScreen(props: {
               onChange={(e) => props.setPassword(e.target.value)}
               placeholder="At least 6 characters"
               required
-              className="h-12 rounded-lg border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
+              className="h-12 rounded-md border-transparent bg-white px-4 text-sm text-[#2b2144] placeholder:text-[#8c76c6]/60 shadow-none focus-visible:ring-2 focus-visible:ring-white"
             />
           </label>
 
           {props.message && (
             <p
               role="status"
-              className="rounded-lg bg-black/20 px-3 py-2 text-center text-xs font-medium text-white"
+              className="rounded-md bg-black/20 px-3 py-2 text-center text-xs font-medium text-white"
             >
               {props.message}
             </p>
           )}
 
-          {/* Primary Action Button (Deep plum/black for high contrast) */}
+          {/* Primary Action Button (rounded-md, minimal shadow) */}
           <button
             type="submit"
             disabled={props.busy}
-            className="mt-2 flex h-12 w-full items-center justify-center gap-1.5 rounded-lg bg-[#271c3d] text-sm font-semibold text-white shadow-md transition hover:bg-[#1e1530] disabled:opacity-50"
+            className="mt-2 flex h-12 w-full items-center justify-center gap-1.5 rounded-md bg-[#271c3d] text-sm font-semibold text-white shadow-none transition hover:bg-[#1e1530] disabled:opacity-50"
           >
             <span>{props.busy ? "Please wait..." : signup ? "Create account" : "Sign in"}</span>
             <ArrowRight className="size-4" />
@@ -778,12 +778,12 @@ function AuthScreen(props: {
           <span className="h-px flex-1 bg-white/30" />
         </div>
 
-        {/* Continue with Google Button */}
+        {/* Continue with Google Button (rounded-md, minimal shadow) */}
         <button
           type="button"
           onClick={props.onGoogle}
           disabled={props.busy}
-          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-white text-sm font-medium text-[#2b2144] shadow-md transition hover:bg-white/90 disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-md bg-white text-sm font-medium text-[#2b2144] shadow-none transition hover:bg-white/90 disabled:opacity-50"
         >
           <GoogleMark />
           <span>Continue with Google</span>
