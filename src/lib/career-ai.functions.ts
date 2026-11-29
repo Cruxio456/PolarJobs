@@ -104,28 +104,60 @@ async function recordTokenUsage(
 }
 
 async function generate(request: Request, system: string, user: string) {
+  const geminiKey = process.env["DefaultGeminiAPIKey"] || process.env["GEMINI_API_KEY"];
+
+  if (geminiKey) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey}`;
+    
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: system }]
+        },
+        contents: [
+          { role: "user", parts: [{ text: user }] }
+        ],
+        generationConfig: {
+          temperature: 0.7,
+        }
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Gemini API error: ${errText}`);
+    }
+
+    const data = await response.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const usageMetadata = data.usageMetadata;
+    const usage = {
+      promptTokens: usageMetadata?.promptTokenCount || 0,
+      completionTokens: usageMetadata?.candidatesTokenCount || 0
+    };
+
+    return { text, usage };
+  }
+
+  // Fallback to default gateway if no Gemini key is configured
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI coaching is temporarily unavailable.");
-  
+
   const call = createResponsesCall(
     request,
     { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" },
     [{ role: "user", content: user }],
     system,
   );
-  
+
   const [text, usage] = await Promise.all([
     call.result.text,
-    call.result.usage, // Vercel AI SDK provides promptTokens and completionTokens
+    call.result.usage,
   ]);
 
-  if (!text.trim()) throw new Error("No coaching was generated. Please try again.");
-
-  return {
-    text,
-    inputTokens: usage.inputTokens ?? 0,
-    outputTokens: usage.outputTokens ?? 0,
-  };
+  return { text, usage };
 }
 
 const roadmapFn = createServerFn({ method: "POST" })
