@@ -322,3 +322,29 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: oklch(0.55 0.14 295); /* Slightly deeper lavender when hovered */
 }
+
+/* --- Bear Breathing Animation --- */
+@keyframes polarBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.025, 1.018);
+  }
+}
+
+.animate-breathe {
+  animation: polarBreathe 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  display: inline-block;
+}
+
+/* --- Blinking Cursor for Typewriter --- */
+@keyframes typewriterBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: typewriterBlink 0.85s step-start infinite;
+}
